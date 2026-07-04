@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace Admin — Caribe Transfers VIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A2342; --navy-deep:#061529; --gold:#D4AF37; --gold-soft:#e6c866;
+  --white:#FFFFFF; --grey-light:#F5F7FA; --grey-dark:#2C2C2C; --danger:#c0392b; --ok:#2c8a4b;
+  --radius:12px; --shadow:0 16px 40px rgba(10,35,66,.12);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Inter',sans-serif; background:var(--grey-light); color:var(--grey-dark);}
+h1,h2,h3{font-family:'Poppins',sans-serif; color:var(--navy);}
+button{cursor:pointer; font-family:'Inter',sans-serif;}
+input, select, textarea{
+  width:100%; padding:10px 12px; border:1.5px solid #e2e6ec; border-radius:8px; font-family:'Inter',sans-serif;
+  font-size:.88rem; background:var(--white); color:var(--grey-dark);
+}
+input:focus, select:focus, textarea:focus{outline:none; border-color:var(--gold);}
+label{display:block; font-size:.72rem; font-weight:600; color:#5b6472; text-transform:uppercase; letter-spacing:.03em; margin-bottom:5px;}
+.btn{padding:10px 18px; border-radius:8px; border:none; font-weight:700; font-size:.82rem; display:inline-flex; align-items:center; gap:6px;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-soft)); color:var(--navy-deep);}
+.btn-gold:hover{opacity:.92;}
+.btn-outline{background:none; border:1.5px solid #d7dce3; color:var(--grey-dark);}
+.btn-outline:hover{background:#eef1f5;}
+.btn-danger{background:#fdecea; color:var(--danger); border:1px solid #f6c6c1;}
+.btn-danger:hover{background:#f9d5d1;}
+.btn-sm{padding:7px 12px; font-size:.75rem;}
+
+/* ---------- LOGIN ---------- */
+#loginScreen{
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(160deg,var(--navy-deep),var(--navy));
+}
+.login-card{background:var(--white); border-radius:16px; padding:44px 40px; width:380px; box-shadow:0 30px 70px rgba(0,0,0,.35);}
+.login-logo{font-family:'Poppins',sans-serif; font-weight:800; color:var(--navy); font-size:1.2rem; text-align:center; margin-bottom:4px;}
+.login-sub{text-align:center; color:#8a93a3; font-size:.8rem; margin-bottom:28px;}
+.login-card .form-group{margin-bottom:16px;}
+.login-error{background:#fdecea; color:var(--danger); font-size:.8rem; padding:10px 14px; border-radius:8px; margin-bottom:16px; display:none;}
+.login-error.show{display:block;}
+.login-note{margin-top:20px; font-size:.72rem; color:#9aa3b0; text-align:center; line-height:1.6;}
+
+/* ---------- CONFIG WARNING ---------- */
+.config-warning{
+  background:#fff8e1; border:1px solid #f0d999; color:#8a6d00; padding:24px 30px; border-radius:12px;
+  max-width:640px; margin:80px auto; font-size:.9rem; line-height:1.8;
+}
+.config-warning h2{color:#8a6d00; margin-bottom:12px; font-size:1.2rem;}
+.config-warning code{background:#fff2c8; padding:2px 6px; border-radius:4px; font-size:.85em;}
+
+/* ---------- DASHBOARD LAYOUT ---------- */
+#dashboard{display:none; min-height:100vh; grid-template-columns:230px 1fr;}
+#dashboard.show{display:grid;}
+.sidebar{background:var(--navy-deep); color:var(--white); padding:26px 0; display:flex; flex-direction:column;}
+.sidebar-logo{font-family:'Poppins',sans-serif; font-weight:800; padding:0 24px 24px; font-size:1.05rem; border-bottom:1px solid rgba(255,255,255,.1); margin-bottom:14px;}
+.sidebar-logo span{display:block; font-size:.65rem; color:var(--gold); letter-spacing:.1em; margin-top:4px;}
+.side-link{
+  padding:13px 24px; color:rgba(255,255,255,.65); font-size:.86rem; font-weight:600; display:flex; align-items:center; gap:10px;
+  border-left:3px solid transparent; text-align:left; background:none; width:100%;
+}
+.side-link:hover{background:rgba(255,255,255,.05); color:var(--white);}
+.side-link.active{background:rgba(212,175,55,.12); color:var(--gold); border-left-color:var(--gold);}
+.sidebar-footer{margin-top:auto; padding:16px 24px 0; border-top:1px solid rgba(255,255,255,.1);}
+.sidebar-footer .email{font-size:.72rem; color:rgba(255,255,255,.5); margin-bottom:10px; word-break:break-all;}
+.main{padding:36px 40px; overflow-y:auto; max-height:100vh;}
+.main-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; flex-wrap:wrap; gap:12px;}
+.main-head h2{font-size:1.5rem;}
+.panel{display:none;}
+.panel.active{display:block;}
+.card{background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; margin-bottom:20px;}
+
+/* ---------- QUOTES ---------- */
+.quote-card{border-left:4px solid var(--gold); padding:18px 20px; background:var(--white); border-radius:10px; box-shadow:var(--shadow); margin-bottom:14px;}
+.quote-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px; flex-wrap:wrap;}
+.quote-name{font-family:'Poppins',sans-serif; font-weight:700; color:var(--navy);}
+.quote-date{font-size:.72rem; color:#9aa3b0;}
+.quote-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px 20px; font-size:.84rem; margin-bottom:12px;}
+.quote-grid b{color:#5b6472; font-weight:600; display:block; font-size:.68rem; text-transform:uppercase; letter-spacing:.03em;}
+.quote-msg{background:var(--grey-light); padding:10px 14px; border-radius:8px; font-size:.84rem; margin-bottom:12px; color:#4b5563;}
+.quote-actions{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+.status-badge{padding:4px 10px; border-radius:20px; font-size:.7rem; font-weight:700; text-transform:uppercase;}
+.status-nouveau{background:#fdecea; color:#c0392b;}
+.status-contacte{background:#fff4d9; color:#8a6d00;}
+.status-confirme{background:#e4f6e9; color:#1e7e42;}
+.status-annule{background:#eee; color:#888;}
+.empty-state{text-align:center; padding:60px 20px; color:#9aa3b0;}
+
+/* ---------- EDITABLE LISTS (pricing/faq/testi) ---------- */
+.edit-row{background:var(--grey-light); border-radius:10px; padding:18px; margin-bottom:14px; position:relative;}
+.edit-row .row-num{position:absolute; top:14px; right:16px; font-size:.7rem; color:#9aa3b0; font-weight:700;}
+.field-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:10px;}
+.field-grid .form-group{margin-bottom:0;}
+.field-grid label{font-size:.62rem;}
+.row-actions{display:flex; justify-content:flex-end; margin-top:8px;}
+.save-bar{position:sticky; bottom:0; background:var(--white); padding:16px 0; margin-top:10px; display:flex; gap:12px; align-items:center; border-top:1px solid #eee;}
+.toast{
+  position:fixed; bottom:26px; right:26px; background:var(--navy); color:var(--white); padding:14px 22px; border-radius:10px;
+  font-size:.85rem; box-shadow:var(--shadow); z-index:1000; transform:translateY(20px); opacity:0; transition:.3s; pointer-events:none;
+}
+.toast.show{transform:translateY(0); opacity:1;}
+.toast.error{background:var(--danger);}
+@media(max-width:900px){
+  #dashboard.show{grid-template-columns:1fr;}
+  .sidebar{flex-direction:row; overflow-x:auto; padding:12px;}
+  .sidebar-logo, .sidebar-footer{display:none;}
+  .side-link{padding:8px 14px; border-left:none; border-bottom:3px solid transparent; white-space:nowrap;}
+  .side-link.active{border-left:none; border-bottom-color:var(--gold);}
+  .main{padding:20px;}
+  .field-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- AVERTISSEMENT SI FIREBASE NON CONFIGURÉ -->
+<div class="config-warning" id="configWarning" style="display:none;">
+  <h2>⚠️ Configuration requise</h2>
+  <p>L'espace admin n'est pas encore connecté à une base de données. Ouvrez ce fichier ainsi que <code>index.html</code> dans un éditeur de texte, recherchez <code>firebaseConfig</code>, et remplacez les valeurs par celles de votre projet Firebase.</p>
+  <p style="margin-top:12px;">Le guide de configuration complet (création du projet, activation de l'authentification, règles de sécurité) vous a été fourni séparément.</p>
+</div>
+
+<!-- ÉCRAN DE CONNEXION -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">CARIBE TRANSFERS VIP</div>
+    <div class="login-sub">Espace Admin — Accès autorisé uniquement</div>
+    <div class="login-error" id="loginError"></div>
+    <form id="loginForm">
+      <div class="form-group"><label>Adresse e-mail</label><input type="email" id="loginEmail" required></div>
+      <div class="form-group"><label>Mot de passe</label><input type="password" id="loginPassword" required></div>
+      <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center; padding:12px;">Se connecter</button>
+    </form>
+    <p class="login-note">Chaque administrateur dispose de son propre compte, créé depuis la console Firebase (Authentication → Users). Contactez la personne responsable du site pour obtenir un accès.</p>
+  </div>
+</div>
+
+<!-- TABLEAU DE BORD -->
+<div id="dashboard">
+  <div class="sidebar">
+    <div class="sidebar-logo">CTV ADMIN<span>Caribe Transfers VIP</span></div>
+    <button class="side-link active" data-panel="quotes" onclick="switchPanel('quotes')">📋 Demandes de devis</button>
+    <button class="side-link" data-panel="pricing" onclick="switchPanel('pricing')">💰 Tarifs</button>
+    <button class="side-link" data-panel="faq" onclick="switchPanel('faq')">❓ FAQ</button>
+    <button class="side-link" data-panel="testi" onclick="switchPanel('testi')">⭐ Avis clients</button>
+    <button class="side-link" data-panel="settings" onclick="switchPanel('settings')">⚙️ Coordonnées</button>
+    <div class="sidebar-footer">
+      <div class="email" id="userEmail"></div>
+      <button class="btn btn-outline btn-sm" style="width:100%; justify-content:center;" onclick="doLogout()">Déconnexion</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- DEVIS -->
+    <div class="panel active" id="panel-quotes">
+      <div class="main-head"><h2>Demandes de devis</h2></div>
+      <div id="quotesList"><div class="empty-state">Chargement…</div></div>
+    </div>
+
+    <!-- TARIFS -->
+    <div class="panel" id="panel-pricing">
+      <div class="main-head"><h2>Tarifs indicatifs</h2><button class="btn btn-outline btn-sm" onclick="addPricingRow()">+ Ajouter un trajet</button></div>
+      <div class="card"><p style="font-size:.82rem; color:#5b6472; margin-bottom:16px;">Remplissez au minimum le champ <b>Français</b>. Les langues laissées vides afficheront automatiquement le texte français sur le site.</p>
+        <div id="pricingList"></div>
+        <div class="save-bar"><button class="btn btn-gold" onclick="savePricing()">💾 Enregistrer les tarifs</button><span id="pricingSaveMsg" style="font-size:.8rem; color:var(--ok);"></span></div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="panel" id="panel-faq">
+      <div class="main-head"><h2>Questions fréquentes</h2><button class="btn btn-outline btn-sm" onclick="addFaqRow()">+ Ajouter une question</button></div>
+      <div class="card"><p style="font-size:.82rem; color:#5b6472; margin-bottom:16px;">Remplissez au minimum le champ <b>Français</b>.</p>
+        <div id="faqList"></div>
+        <div class="save-bar"><button class="btn btn-gold" onclick="saveFaq()">💾 Enregistrer la FAQ</button><span id="faqSaveMsg" style="font-size:.8rem; color:var(--ok);"></span></div>
+      </div>
+    </div>
+
+    <!-- AVIS -->
+    <div class="panel" id="panel-testi">
+      <div class="main-head"><h2>Avis clients</h2><button class="btn btn-outline btn-sm" onclick="addTestiRow()">+ Ajouter un avis</button></div>
+      <div class="card"><p style="font-size:.82rem; color:#5b6472; margin-bottom:16px;">Remplissez au minimum le champ <b>Français</b>.</p>
+        <div id="testiList"></div>
+        <div class="save-bar"><button class="btn btn-gold" onclick="saveTesti()">💾 Enregistrer les avis</button><span id="testiSaveMsg" style="font-size:.8rem; color:var(--ok);"></span></div>
+      </div>
+    </div>
+
+    <!-- COORDONNÉES -->
+    <div class="panel" id="panel-settings">
+      <div class="main-head"><h2>Coordonnées & informations générales</h2></div>
+      <div class="card" style="max-width:640px;">
+        <div class="form-group" style="margin-bottom:18px;"><label>Numéro WhatsApp (format international, sans + ni espaces)</label><input type="text" id="setWhatsapp" placeholder="18493902963"></div>
+        <h3 style="font-size:.95rem; margin-bottom:10px;">Localisation</h3>
+        <div class="field-grid">
+          <div class="form-group"><label>Français</label><input type="text" id="setLocFr"></div>
+          <div class="form-group"><label>English</label><input type="text" id="setLocEn"></div>
+          <div class="form-group"><label>Español</label><input type="text" id="setLocEs"></div>
+          <div class="form-group"><label>Kreyòl</label><input type="text" id="setLocHt"></div>
+        </div>
+        <h3 style="font-size:.95rem; margin:18px 0 10px;">Horaires</h3>
+        <div class="field-grid">
+          <div class="form-group"><label>Français</label><input type="text" id="setHoursFr"></div>
+          <div class="form-group"><label>English</label><input type="text" id="setHoursEn"></div>
+          <div class="form-group"><label>Español</label><input type="text" id="setHoursEs"></div>
+          <div class="form-group"><label>Kreyòl</label><input type="text" id="setHoursHt"></div>
+        </div>
+        <div class="save-bar"><button class="btn btn-gold" onclick="saveSettings()">💾 Enregistrer</button><span id="settingsSaveMsg" style="font-size:.8rem; color:var(--ok);"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+/* ⚠️ Doit être IDENTIQUE à la configuration utilisée dans index.html */
+const firebaseConfig = {
+  apiKey: "VOTRE_API_KEY",
+  authDomain: "VOTRE_PROJET.firebaseapp.com",
+  projectId: "VOTRE_PROJET",
+  storageBucket: "VOTRE_PROJET.appspot.com",
+  messagingSenderId: "VOTRE_SENDER_ID",
+  appId: "VOTRE_APP_ID"
+};
+
+let db = null, auth = null;
+if(firebaseConfig.apiKey === "VOTRE_API_KEY"){
+  document.getElementById("configWarning").style.display = "block";
+  document.getElementById("loginScreen").style.display = "none";
+} else {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+  auth = firebase.auth();
+}
+
+function showToast(msg, isError){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (isError ? " error" : "");
+  setTimeout(()=> t.classList.remove("show"), 3200);
+}
+
+/* ============ AUTH ============ */
+if(auth){
+  auth.onAuthStateChanged(user=>{
+    if(user){
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("dashboard").classList.add("show");
+      document.getElementById("userEmail").textContent = user.email;
+      loadQuotes(); loadContentForEditing();
+    } else {
+      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("dashboard").classList.remove("show");
+    }
+  });
+
+  document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value;
+    const pass = document.getElementById("loginPassword").value;
+    const errBox = document.getElementById("loginError");
+    errBox.classList.remove("show");
+    auth.signInWithEmailAndPassword(email, pass).catch(err=>{
+      errBox.textContent = "Connexion refusée : e-mail ou mot de passe incorrect.";
+      errBox.classList.add("show");
+    });
+  });
+}
+function doLogout(){ if(auth) auth.signOut(); }
+
+/* ============ NAVIGATION ============ */
+function switchPanel(name){
+  document.querySelectorAll(".side-link").forEach(b=> b.classList.toggle("active", b.dataset.panel===name));
+  document.querySelectorAll(".panel").forEach(p=> p.classList.toggle("active", p.id==="panel-"+name));
+}
+
+/* ============ DEVIS ============ */
+function loadQuotes(){
+  db.collection("quotes").orderBy("createdAt","desc").onSnapshot(snap=>{
+    const list = document.getElementById("quotesList");
+    if(snap.empty){ list.innerHTML = '<div class="empty-state">Aucune demande de devis pour le moment.</div>'; return; }
+    list.innerHTML = "";
+    snap.forEach(doc=>{
+      const q = doc.data();
+      const date = q.createdAt ? q.createdAt.toDate().toLocaleString("fr-FR") : "—";
+      const statusClass = {nouveau:"status-nouveau", contacte:"status-contacte", confirme:"status-confirme", annule:"status-annule"}[q.status] || "status-nouveau";
+      const div = document.createElement("div");
+      div.className = "quote-card";
+      div.innerHTML = `
+        <div class="quote-top">
+          <div><span class="quote-name">${q.name||"—"}</span> <span class="status-badge ${statusClass}">${q.status||"nouveau"}</span></div>
+          <div class="quote-date">${date}</div>
+        </div>
+        <div class="quote-grid">
+          <div><b>Email</b>${q.email||"—"}</div>
+          <div><b>Téléphone</b>${q.phone||"—"}</div>
+          <div><b>Service</b>${q.service||"—"}</div>
+          <div><b>Départ</b>${q.pickup||"—"}</div>
+          <div><b>Arrivée</b>${q.dropoff||"—"}</div>
+          <div><b>Date souhaitée</b>${q.date||"—"}</div>
+          <div><b>Passagers</b>${q.passengers||"—"}</div>
+        </div>
+        ${q.message ? `<div class="quote-msg">${q.message}</div>` : ""}
+        <div class="quote-actions">
+          <select onchange="updateQuoteStatus('${doc.id}', this.value)" style="width:auto; padding:7px 10px; font-size:.78rem;">
+            <option value="nouveau" ${q.status==="nouveau"?"selected":""}>Nouveau</option>
+            <option value="contacte" ${q.status==="contacte"?"selected":""}>Contacté</option>
+            <option value="confirme" ${q.status==="confirme"?"selected":""}>Confirmé</option>
+            <option value="annule" ${q.status==="annule"?"selected":""}>Annulé</option>
+          </select>
+          ${q.phone ? `<a class="btn btn-outline btn-sm" target="_blank" href="https://wa.me/${q.phone.replace(/[^0-9]/g,"")}">💬 WhatsApp</a>` : ""}
+          <button class="btn btn-danger btn-sm" onclick="deleteQuote('${doc.id}')">Supprimer</button>
+        </div>`;
+      list.appendChild(div);
+    });
+  }, err=> showToast("Erreur de chargement des devis : "+err.message, true));
+}
+function updateQuoteStatus(id, status){
+  db.collection("quotes").doc(id).update({status}).then(()=> showToast("Statut mis à jour")).catch(e=> showToast(e.message, true));
+}
+function deleteQuote(id){
+  if(!confirm("Supprimer définitivement cette demande ?")) return;
+  db.collection("quotes").doc(id).delete().then(()=> showToast("Demande supprimée")).catch(e=> showToast(e.message, true));
+}
+
+/* ============ CONTENU ÉDITABLE (tarifs / FAQ / avis / coordonnées) ============ */
+let pricingData = [], faqData = [], testiData = [], settingsData = {};
+
+function loadContentForEditing(){
+  db.collection("content").get().then(snap=>{
+    snap.forEach(doc=>{
+      const d = doc.data();
+      if(doc.id==="pricing") pricingData = d.items || [];
+      if(doc.id==="faq") faqData = d.items || [];
+      if(doc.id==="testimonials") testiData = d.items || [];
+      if(doc.id==="settings") settingsData = d || {};
+    });
+    renderPricingEditor(); renderFaqEditor(); renderTestiEditor(); renderSettingsEditor();
+  }).catch(e=> showToast("Erreur de chargement du contenu : "+e.message, true));
+}
+
+/* ---- Tarifs ---- */
+function renderPricingEditor(){
+  document.getElementById("pricingList").innerHTML = pricingData.map((p,i)=>`
+    <div class="edit-row"><span class="row-num">#${i+1}</span>
+      <label style="margin-bottom:4px;">Trajet / Service</label>
+      <div class="field-grid">
+        <input placeholder="Français *" value="${val(p.route,'fr')}" onchange="pricingData[${i}].route=setLang(pricingData[${i}].route,'fr',this.value)">
+        <input placeholder="English" value="${val(p.route,'en')}" onchange="pricingData[${i}].route=setLang(pricingData[${i}].route,'en',this.value)">
+        <input placeholder="Español" value="${val(p.route,'es')}" onchange="pricingData[${i}].route=setLang(pricingData[${i}].route,'es',this.value)">
+        <input placeholder="Kreyòl" value="${val(p.route,'ht')}" onchange="pricingData[${i}].route=setLang(pricingData[${i}].route,'ht',this.value)">
+      </div>
+      <label style="margin:10px 0 4px;">Véhicule</label>
+      <div class="field-grid">
+        <input placeholder="Français *" value="${val(p.vehicle,'fr')}" onchange="pricingData[${i}].vehicle=setLang(pricingData[${i}].vehicle,'fr',this.value)">
+        <input placeholder="English" value="${val(p.vehicle,'en')}" onchange="pricingData[${i}].vehicle=setLang(pricingData[${i}].vehicle,'en',this.value)">
+        <input placeholder="Español" value="${val(p.vehicle,'es')}" onchange="pricingData[${i}].vehicle=setLang(pricingData[${i}].vehicle,'es',this.value)">
+        <input placeholder="Kreyòl" value="${val(p.vehicle,'ht')}" onchange="pricingData[${i}].vehicle=setLang(pricingData[${i}].vehicle,'ht',this.value)">
+      </div>
+      <label style="margin:10px 0 4px;">Tarif (ex: 35 – 45, ou "Sur devis")</label>
+      <div class="field-grid">
+        <input placeholder="Français *" value="${val(p.price,'fr')}" onchange="pricingData[${i}].price=setLang(pricingData[${i}].price,'fr',this.value)">
+        <input placeholder="English" value="${val(p.price,'en')}" onchange="pricingData[${i}].price=setLang(pricingData[${i}].price,'en',this.value)">
+        <input placeholder="Español" value="${val(p.price,'es')}" onchange="pricingData[${i}].price=setLang(pricingData[${i}].price,'es',this.value)">
+        <input placeholder="Kreyòl" value="${val(p.price,'ht')}" onchange="pricingData[${i}].price=setLang(pricingData[${i}].price,'ht',this.value)">
+      </div>
+      <div class="row-actions"><button class="btn btn-danger btn-sm" onclick="removeRow('pricing',${i})">Supprimer cette ligne</button></div>
+    </div>`).join("") || '<p style="color:#9aa3b0; font-size:.85rem;">Aucun tarif. Cliquez sur "+ Ajouter un trajet".</p>';
+}
+function addPricingRow(){ pricingData.push({route:{fr:""},vehicle:{fr:""},price:{fr:""}}); renderPricingEditor(); }
+function savePricing(){
+  const clean = pricingData.map(p=>({route:fillLang(p.route), vehicle:fillLang(p.vehicle), price:fillLang(p.price)}));
+  db.collection("content").doc("pricing").set({items:clean}).then(()=>{
+    document.getElementById("pricingSaveMsg").textContent = "✓ Enregistré";
+    setTimeout(()=> document.getElementById("pricingSaveMsg").textContent="", 2500);
+  }).catch(e=> showToast(e.message, true));
+}
+
+/* ---- FAQ ---- */
+function renderFaqEditor(){
+  document.getElementById("faqList").innerHTML = faqData.map((f,i)=>`
+    <div class="edit-row"><span class="row-num">#${i+1}</span>
+      <label style="margin-bottom:4px;">Question</label>
+      <div class="field-grid">
+        <input placeholder="Français *" value="${val(f.q,'fr')}" onchange="faqData[${i}].q=setLang(faqData[${i}].q,'fr',this.value)">
+        <input placeholder="English" value="${val(f.q,'en')}" onchange="faqData[${i}].q=setLang(faqData[${i}].q,'en',this.value)">
+        <input placeholder="Español" value="${val(f.q,'es')}" onchange="faqData[${i}].q=setLang(faqData[${i}].q,'es',this.value)">
+        <input placeholder="Kreyòl" value="${val(f.q,'ht')}" onchange="faqData[${i}].q=setLang(faqData[${i}].q,'ht',this.value)">
+      </div>
+      <label style="margin:10px 0 4px;">Réponse</label>
+      <div class="field-grid">
+        <textarea placeholder="Français *" rows="2" onchange="faqData[${i}].a=setLang(faqData[${i}].a,'fr',this.value)">${val(f.a,'fr')}</textarea>
+        <textarea placeholder="English" rows="2" onchange="faqData[${i}].a=setLang(faqData[${i}].a,'en',this.value)">${val(f.a,'en')}</textarea>
+        <textarea placeholder="Español" rows="2" onchange="faqData[${i}].a=setLang(faqData[${i}].a,'es',this.value)">${val(f.a,'es')}</textarea>
+        <textarea placeholder="Kreyòl" rows="2" onchange="faqData[${i}].a=setLang(faqData[${i}].a,'ht',this.value)">${val(f.a,'ht')}</textarea>
+      </div>
+      <div class="row-actions"><button class="btn btn-danger btn-sm" onclick="removeRow('faq',${i})">Supprimer cette question</button></div>
+    </div>`).join("") || '<p style="color:#9aa3b0; font-size:.85rem;">Aucune question. Cliquez sur "+ Ajouter une question".</p>';
+}
+function addFaqRow(){ faqData.push({q:{fr:""},a:{fr:""}}); renderFaqEditor(); }
+function saveFaq(){
+  const clean = faqData.map(f=>({q:fillLang(f.q), a:fillLang(f.a)}));
+  db.collection("content").doc("faq").set({items:clean}).then(()=>{
+    document.getElementById("faqSaveMsg").textContent = "✓ Enregistré";
+    setTimeout(()=> document.getElementById("faqSaveMsg").textContent="", 2500);
+  }).catch(e=> showToast(e.message, true));
+}
+
+/* ---- Avis clients ---- */
+function renderTestiEditor(){
+  document.getElementById("testiList").innerHTML = testiData.map((t,i)=>`
+    <div class="edit-row"><span class="row-num">#${i+1}</span>
+      <div class="field-grid" style="grid-template-columns:2fr 1fr;">
+        <div class="form-group"><label>Nom du client</label><input value="${t.name||''}" onchange="testiData[${i}].name=this.value"></div>
+        <div class="form-group"><label>Note (1-5)</label><select onchange="testiData[${i}].rating=parseInt(this.value)">
+          ${[5,4,3,2,1].map(n=>`<option value="${n}" ${t.rating===n?"selected":""}>${"★".repeat(n)}</option>`).join("")}
+        </select></div>
+      </div>
+      <label style="margin:10px 0 4px;">Contexte du voyage</label>
+      <div class="field-grid">
+        <input placeholder="Français *" value="${val(t.role,'fr')}" onchange="testiData[${i}].role=setLang(testiData[${i}].role,'fr',this.value)">
+        <input placeholder="English" value="${val(t.role,'en')}" onchange="testiData[${i}].role=setLang(testiData[${i}].role,'en',this.value)">
+        <input placeholder="Español" value="${val(t.role,'es')}" onchange="testiData[${i}].role=setLang(testiData[${i}].role,'es',this.value)">
+        <input placeholder="Kreyòl" value="${val(t.role,'ht')}" onchange="testiData[${i}].role=setLang(testiData[${i}].role,'ht',this.value)">
+      </div>
+      <label style="margin:10px 0 4px;">Témoignage</label>
+      <div class="field-grid">
+        <textarea placeholder="Français *" rows="2" onchange="testiData[${i}].text=setLang(testiData[${i}].text,'fr',this.value)">${val(t.text,'fr')}</textarea>
+        <textarea placeholder="English" rows="2" onchange="testiData[${i}].text=setLang(testiData[${i}].text,'en',this.value)">${val(t.text,'en')}</textarea>
+        <textarea placeholder="Español" rows="2" onchange="testiData[${i}].text=setLang(testiData[${i}].text,'es',this.value)">${val(t.text,'es')}</textarea>
+        <textarea placeholder="Kreyòl" rows="2" onchange="testiData[${i}].text=setLang(testiData[${i}].text,'ht',this.value)">${val(t.text,'ht')}</textarea>
+      </div>
+      <div class="row-actions"><button class="btn btn-danger btn-sm" onclick="removeRow('testi',${i})">Supprimer cet avis</button></div>
+    </div>`).join("") || '<p style="color:#9aa3b0; font-size:.85rem;">Aucun avis. Cliquez sur "+ Ajouter un avis".</p>';
+}
+function addTestiRow(){ testiData.push({name:"",rating:5,role:{fr:""},text:{fr:""}}); renderTestiEditor(); }
+function saveTesti(){
+  const clean = testiData.map(t=>({name:t.name||"", rating:t.rating||5, role:fillLang(t.role), text:fillLang(t.text)}));
+  db.collection("content").doc("testimonials").set({items:clean}).then(()=>{
+    document.getElementById("testiSaveMsg").textContent = "✓ Enregistré";
+    setTimeout(()=> document.getElementById("testiSaveMsg").textContent="", 2500);
+  }).catch(e=> showToast(e.message, true));
+}
+
+/* ---- Coordonnées ---- */
+function renderSettingsEditor(){
+  document.getElementById("setWhatsapp").value = settingsData.whatsapp || "";
+  const loc = settingsData.location || {}, hrs = settingsData.hours || {};
+  document.getElementById("setLocFr").value = loc.fr || "";
+  document.getElementById("setLocEn").value = loc.en || "";
+  document.getElementById("setLocEs").value = loc.es || "";
+  document.getElementById("setLocHt").value = loc.ht || "";
+  document.getElementById("setHoursFr").value = hrs.fr || "";
+  document.getElementById("setHoursEn").value = hrs.en || "";
+  document.getElementById("setHoursEs").value = hrs.es || "";
+  document.getElementById("setHoursHt").value = hrs.ht || "";
+}
+function saveSettings(){
+  const data = {
+    whatsapp: document.getElementById("setWhatsapp").value.trim(),
+    location: fillLang({
+      fr:document.getElementById("setLocFr").value, en:document.getElementById("setLocEn").value,
+      es:document.getElementById("setLocEs").value, ht:document.getElementById("setLocHt").value
+    }),
+    hours: fillLang({
+      fr:document.getElementById("setHoursFr").value, en:document.getElementById("setHoursEn").value,
+      es:document.getElementById("setHoursEs").value, ht:document.getElementById("setHoursHt").value
+    })
+  };
+  db.collection("content").doc("settings").set(data).then(()=>{
+    document.getElementById("settingsSaveMsg").textContent = "✓ Enregistré";
+    setTimeout(()=> document.getElementById("settingsSaveMsg").textContent="", 2500);
+  }).catch(e=> showToast(e.message, true));
+}
+
+/* ---- Utilitaires communs ---- */
+function val(obj, lang){ if(!obj) return ""; return typeof obj==="string" ? (lang==='fr'?obj:"") : (obj[lang]||""); }
+function setLang(obj, lang, value){ const o = (obj && typeof obj==="object") ? {...obj} : {fr:typeof obj==="string"?obj:""}; o[lang]=value; return o; }
+function fillLang(obj){
+  if(!obj) return {fr:""};
+  const o = typeof obj==="string" ? {fr:obj} : {...obj};
+  const base = o.fr || "";
+  ["fr","en","es","ht"].forEach(l=>{ if(!o[l]) o[l] = base; });
+  return o;
+}
+function removeRow(type, i){
+  if(!confirm("Supprimer cette ligne ? (pensez à cliquer sur Enregistrer ensuite)")) return;
+  if(type==="pricing"){ pricingData.splice(i,1); renderPricingEditor(); }
+  if(type==="faq"){ faqData.splice(i,1); renderFaqEditor(); }
+  if(type==="testi"){ testiData.splice(i,1); renderTestiEditor(); }
+}
+</script>
+</body>
+</html>
